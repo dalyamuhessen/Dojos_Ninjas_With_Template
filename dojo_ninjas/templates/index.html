@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dojos & Ninjas</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="forms-row">
+        <div class="form-section">
+            <h2>Add a Dojo</h2>
+            <form action="/dojos/create" method="POST">
+                {% csrf_token %}
+                <div class="field">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name">
+                </div>
+                <div class="field">
+                    <label for="city">City:</label>
+                    <input type="text" id="city" name="city">
+                </div>
+                <div class="field">
+                    <label for="state">State:</label>
+                    <input type="text" id="state" name="state" maxlength="2">
+                </div>
+                <button type="submit" class="btn">Add</button>
+            </form>
+        </div>
+
+        <div class="form-section">
+            <h2>Add a Ninja</h2>
+            <form action="/ninjas/create" method="POST">
+                {% csrf_token %}
+                <div class="field">
+                    <label for="first_name">First Name:</label>
+                    <input type="text" id="first_name" name="first_name">
+                </div>
+                <div class="field">
+                    <label for="last_name">Last Name:</label>
+                    <input type="text" id="last_name" name="last_name">
+                </div>
+                <div class="field">
+                    <label for="dojo_id">Dojo:</label>
+                    <select id="dojo_id" name="dojo_id">
+                        {% for dojo in all_dojos_for_form %}
+                            <option value="{{ dojo.id }}">{{ dojo.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn">Add</button>
+            </form>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="dojos-section">
+        <h2>All the Dojos</h2>
+
+        {% for dojo in all_dojos %}
+        <div class="dojo-row">
+
+            <div class="dojo-info">
+                <p class="dojo-name">
+                    Ninjas at {{ dojo.name }} — {{ dojo.ninjas.count }}
+                </p>
+
+                {% if dojo.ninjas.all %}
+                    <ul class="ninja-list">
+                        {% for ninja in dojo.ninjas.all %}
+                            <li>{{ ninja.first_name }} {{ ninja.last_name }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="no-ninjas">No ninjas yet</p>
+                {% endif %}
+            </div>
+
+            <form action="/dojos/{{ dojo.id }}/delete" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn-delete">Delete Dojo</button>
+            </form>
+
+        </div>
+        {% empty %}
+            <p style="color:#888;">No dojos added yet.</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

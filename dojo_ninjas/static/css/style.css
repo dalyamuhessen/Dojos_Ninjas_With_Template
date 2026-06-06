@@ -1,0 +1,113 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #111;
+            padding: 40px;
+        }
+
+        /* ── top two-column layout ── */
+        .forms-row {
+            display: flex;
+            gap: 80px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .form-section { min-width: 320px; }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .field {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 12px;
+        }
+
+        .field label {
+            width: 100px;
+            font-size: 0.95rem;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .field input,
+        .field select {
+            flex: 1;
+            padding: 6px 8px;
+            border: 1px solid #111;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .field select { background: #fff; }
+
+        .btn {
+            display: block;
+            margin-top: 10px;
+            margin-left: 112px;
+            padding: 5px 14px;
+            border: 1px solid #111;
+            background: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn:hover { background: #f0f0f0; }
+
+        /* ── dojos list section ── */
+        .dojos-section { text-align: center; }
+
+        .dojos-section h2 { margin-bottom: 20px; }
+
+        .dojo-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 16px;
+        }
+
+        .dojo-info { text-align: left; min-width: 280px; }
+
+        .dojo-name {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .ninja-list {
+            list-style: none;
+            font-size: 0.9rem;
+            color: #333;
+            padding-left: 12px;
+        }
+
+        .ninja-list li::before { content: "– "; }
+
+        .no-ninjas {
+            font-size: 0.85rem;
+            color: #888;
+            padding-left: 12px;
+        }
+
+        .btn-delete {
+            padding: 4px 12px;
+            border: 1px solid #111;
+            background: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .btn-delete:hover { background: #fee; }
+
+        hr { border: none; border-top: 1px solid #ddd; margin: 30px auto; width: 60%; }
+   
